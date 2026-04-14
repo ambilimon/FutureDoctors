@@ -19,7 +19,7 @@ const BlogNewsPage = () => {
         id: 1,
         title: "Top 5 Medical Universities in Russia for Indian Students",
         category: "Universities",
-        date: "2025-03-15",
+        date: "2026-03-15",
         excerpt: "Discover the best medical universities in Russia that offer quality education at affordable tuition fees for Indian students.",
         image: "/placeholder.svg"
       },
@@ -27,7 +27,7 @@ const BlogNewsPage = () => {
         id: 2,
         title: "FMGE Preparation: A Complete Guide for Foreign Medical Graduates",
         category: "Exams",
-        date: "2025-02-28",
+        date: "2026-02-28",
         excerpt: "Learn effective strategies and tips to prepare for the Foreign Medical Graduate Examination and increase your chances of passing it on the first attempt.",
         image: "/placeholder.svg"
       },
@@ -35,7 +35,7 @@ const BlogNewsPage = () => {
         id: 3,
         title: "Life of an MBBS Student Abroad: What to Expect",
         category: "Student Life",
-        date: "2025-01-20",
+        date: "2026-01-20",
         excerpt: "An inside look at the day-to-day life of medical students studying abroad, including academics, cultural experiences, and more.",
         image: "/placeholder.svg"
       }
@@ -45,23 +45,23 @@ const BlogNewsPage = () => {
         id: 1,
         title: "New NMC Guidelines for Foreign Medical Graduates Announced",
         category: "Regulations",
-        date: "2025-04-02",
+        date: "2026-04-02",
         excerpt: "The National Medical Commission has released new guidelines for Indian students planning to pursue MBBS abroad. Read about the key changes.",
         image: "/placeholder.svg"
       },
       {
         id: 2,
-        title: "Webinar: MBBS Admission Process for 2025-26 Academic Year",
+        title: "Webinar: MBBS Admission Process for 2026-27 Academic Year",
         category: "Events",
-        date: "2025-03-25",
-        excerpt: "Join our upcoming webinar to learn about the admission process for the 2025-26 academic year in top medical universities abroad.",
+        date: "2026-03-25",
+        excerpt: "Join our upcoming webinar to learn about the admission process for the 2026-27 academic year in top medical universities abroad.",
         image: "/placeholder.svg"
       },
       {
         id: 3,
         title: "Scholarships Announced for Indian Students at Georgian Universities",
         category: "Scholarships",
-        date: "2025-03-10",
+        date: "2026-03-10",
         excerpt: "Several medical universities in Georgia have announced special scholarships for Indian students for the upcoming academic session.",
         image: "/placeholder.svg"
       }

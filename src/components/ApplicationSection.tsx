@@ -44,7 +44,7 @@ const ApplicationSection = () => {
           Start Your MBBS Journey Abroad Today
         </h2>
         <p className="text-gray-600 section-animate stagger-2">
-          Admissions for MBBS 2025 are now open. Secure your seat with minimal documentation 
+          Admissions for MBBS 2026 are now open. Secure your seat with minimal documentation 
           and expert guidance from our counselors.
         </p>
       </div>
@@ -239,7 +239,7 @@ const ApplicationSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
           <div className="lg:col-span-3">
             <h3 className="text-2xl md:text-3xl font-semibold mb-4">
-              Admissions for MBBS 2025 are NOW OPEN!
+              Admissions for MBBS 2026 are NOW OPEN!
             </h3>
             <p className="opacity-90 mb-6">
               Seats are filling fast! Secure your MBBS seat with just ₹10,000 deposit.

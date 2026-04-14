@@ -18,7 +18,7 @@ interface CountryApplicationFormProps {
 
 const CountryApplicationForm = ({ 
   countryName,
-  intakeDate = "September 2024",
+  intakeDate = "September 2026",
   duration = "6 years",
   eligibility = "50% in PCB"
 }: CountryApplicationFormProps) => {

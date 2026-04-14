@@ -21,7 +21,7 @@ const WebinarPromoSection = () => {
   };
 
   const webinarDetails = {
-    date: "April 15, 2025",
+    date: "April 15, 2026",
     time: "6:00 PM IST",
     duration: "90 minutes",
     speakers: ["Dr. Rajesh Kumar", "Dr. Priya Sharma"],
@@ -138,7 +138,7 @@ const WebinarPromoSection = () => {
           </DialogHeader>
           <WebinarSignupForm 
             webinar={{
-              id: "webinar-2025-04-15",
+              id: "webinar-2026-04-15",
               title: "Everything You Need to Know About MBBS Abroad"
             }}
             onSuccess={() => {
