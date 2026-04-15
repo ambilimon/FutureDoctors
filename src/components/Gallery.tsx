@@ -37,25 +37,25 @@ const Gallery = ({ items, isHomePage = false }: GalleryProps) => {
           </p>
         </div>
 
-        <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-6 space-y-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {displayedItems.map((item) => (
             <div
               key={item.id}
-              className="group relative break-inside-avoid overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer mb-6"
+              className="group relative overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer aspect-video"
               onClick={() => setSelectedItem(item)}
             >
               {item.type === "image" ? (
                 <img
                   src={item.thumbnail}
                   alt={item.title}
-                  className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                 />
               ) : (
                 <div className="relative w-full h-full">
                   <img
                     src={item.thumbnail}
                     alt={item.title}
-                    className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
@@ -74,7 +74,7 @@ const Gallery = ({ items, isHomePage = false }: GalleryProps) => {
               to="/gallery"
               className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors duration-300"
             >
-              <ImageIcon className="w-5 h-5" />
+              {/* <ImageIcon className="w-5 h-5" /> */}
               View Full Gallery
             </Link>
           </div>

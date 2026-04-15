@@ -2,7 +2,7 @@ import { useSupabase } from '@/hooks/useSupabase';
 import { Link, useNavigate } from 'react-router-dom';
 import { useEffect, useRef, useState } from "react";
 import { ShimmerButton } from "./ShimmerButton";
-import { 
+import {
   Carousel,
   CarouselContent,
   CarouselItem,
@@ -71,7 +71,7 @@ export default function HeroSection() {
     };
 
     carouselApi.on("select", handleSelect);
-    
+
     handleSelect();
 
     return () => {
@@ -117,14 +117,14 @@ export default function HeroSection() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative min-h-[90vh] md:min-h-screen flex items-center pt-16 overflow-hidden"
+      className="relative min-h-[90vh] md:min-h-screen flex items-center overflow-hidden"
     >
       <div className="absolute inset-0 bg-gradient-to-b from-blue-50 to-white -z-10" />
-      
+
       <div className="absolute top-1/4 right-1/4 w-64 h-64 bg-blue-200 rounded-full filter blur-3xl opacity-30 animate-float -z-10" />
       <div className="absolute bottom-1/4 left-1/4 w-72 h-72 bg-blue-100 rounded-full filter blur-3xl opacity-20 animate-float animation-delay-1200 -z-10" />
       <div className="absolute top-3/4 right-1/3 w-48 h-48 bg-indigo-100 rounded-full filter blur-3xl opacity-20 animate-float animation-delay-600 -z-10" />
-      
+
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="order-2 lg:order-1">
@@ -137,9 +137,9 @@ export default function HeroSection() {
             </p>
             <div className="flex flex-wrap gap-4 section-animate stagger-4">
               <Link to="/contact" className="w-full sm:w-auto">
-                <ShimmerButton 
-                  variant="highlight" 
-                  size="lg" 
+                <ShimmerButton
+                  variant="highlight"
+                  size="lg"
                   className="w-full flex items-center justify-center gap-2 rounded-full"
                 >
                   <PhoneCall className="w-5 h-5" />
@@ -147,9 +147,9 @@ export default function HeroSection() {
                 </ShimmerButton>
               </Link>
               <Link to="/universities" className="w-full sm:w-auto">
-                <ShimmerButton 
-                  variant="outline" 
-                  size="lg" 
+                <ShimmerButton
+                  variant="outline"
+                  size="lg"
                   className="w-full flex items-center justify-center gap-2 rounded-full"
                   shimmerColor="rgba(37, 99, 235, 0.5)"
                 >
@@ -158,7 +158,7 @@ export default function HeroSection() {
                 </ShimmerButton>
               </Link>
             </div>
-            
+
             <div className="mt-12 grid grid-cols-3 gap-4 section-animate stagger-5">
               <div className="text-center p-4 bg-white/50 backdrop-blur-sm rounded-lg shadow-sm hover:shadow-md transition-all duration-300">
                 <h3 className="text-3xl font-bold text-blue-700">100+</h3>
@@ -174,10 +174,10 @@ export default function HeroSection() {
               </div>
             </div>
           </div>
-          
+
           <div className="order-1 lg:order-2 section-animate">
             <div className="relative">
-              <Carousel 
+              <Carousel
                 className="w-full max-w-xl mx-auto"
                 setApi={setCarouselApi}
               >
@@ -188,9 +188,9 @@ export default function HeroSection() {
                         <div className="rounded-2xl overflow-hidden shadow-smooth-lg">
                           <div className="relative">
                             <div className="aspect-[4/3] w-full">
-                              <img 
-                                src={university.image} 
-                                alt={`${university.name} campus`} 
+                              <img
+                                src={university.image}
+                                alt={`${university.name} campus`}
                                 className="w-full h-full object-cover"
                               />
                             </div>
@@ -230,9 +230,8 @@ export default function HeroSection() {
                 {carouselUniversities.map((_, index) => (
                   <button
                     key={index}
-                    className={`h-2 rounded-full transition-all ${
-                      currentSlide === index ? "w-6 bg-blue-600" : "w-2 bg-gray-300"
-                    }`}
+                    className={`h-2 rounded-full transition-all ${currentSlide === index ? "w-6 bg-blue-600" : "w-2 bg-gray-300"
+                      }`}
                     aria-label={`Go to slide ${index + 1}`}
                     onClick={() => carouselApi?.scrollTo(index)}
                   />
