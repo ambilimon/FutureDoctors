@@ -20,32 +20,32 @@ const galleryItems: GalleryItem[] = [
   {
     id: "1",
     type: "image" as const,
-    thumbnail: "/STUDENTS GROUP PHOTOS/1L7A4476.JPG",
-    fullSize: "/STUDENTS GROUP PHOTOS/1L7A4476.JPG",
+    thumbnail: "/GALLERY PHOTOS/gallery-photo-1.jpg",
+    fullSize: "/GALLERY PHOTOS/gallery-photo-1.jpg",
     title: "Student Celebration",
     description: "Our medical students celebrating their achievements",
   },
   {
     id: "2",
     type: "image" as const,
-    thumbnail: "/STUDENTS GROUP PHOTOS/1L7A4394.JPG",
-    fullSize: "/STUDENTS GROUP PHOTOS/1L7A4394.JPG",
+    thumbnail: "/GALLERY PHOTOS/gallery-photo-2.jpg",
+    fullSize: "/GALLERY PHOTOS/gallery-photo-2.jpg",
     title: "Group Photo Session",
     description: "Students gathered for a memorable photo session",
   },
   {
     id: "3",
     type: "image" as const,
-    thumbnail: "/STUDENTS GROUP PHOTOS/DSC06775.JPG",
-    fullSize: "/STUDENTS GROUP PHOTOS/DSC06775.JPG",
+    thumbnail: "/GALLERY PHOTOS/gallery-photo-3.jpg",
+    fullSize: "/GALLERY PHOTOS/gallery-photo-3.jpg",
     title: "Campus Life",
     description: "Students enjoying their time on campus",
   },
   {
     id: "4",
     type: "image" as const,
-    thumbnail: "/STUDENTS GROUP PHOTOS/DSC06779.JPG",
-    fullSize: "/STUDENTS GROUP PHOTOS/DSC06779.JPG",
+    thumbnail: "/GALLERY PHOTOS/gallery-photo-4.jpg",
+    fullSize: "/GALLERY PHOTOS/gallery-photo-4.jpg",
     title: "Student Activities",
     description: "Medical students participating in various activities",
   }
@@ -91,11 +91,6 @@ const Index = () => {
   useEffect(() => {
     if (error) {
       console.error('Error fetching universities:', error);
-      toast({
-        title: "Notice",
-        description: "Using local university data while we restore the connection",
-        variant: "default",
-      });
     }
   }, [error]);
 

@@ -28,35 +28,35 @@ export async function initializeDatabase(universities: University[]) {
     const { count, error: countError } = await supabase
       .from('universities')
       .select('*', { count: 'exact', head: true });
-    
+
     if (countError) {
       throw countError;
     }
-    
+
     // If data already exists, don't re-insert
     if (count && count > 0) {
       console.log('Universities data already exists in the database');
       return { success: true };
     }
-    
+
     // Insert universities data
     const { error } = await supabase
       .from('universities')
       .insert(universities);
-    
+
     if (error) {
       throw error;
     }
-    
+
     console.log('Universities data inserted successfully');
     return { success: true };
   } catch (error) {
     console.error('Error initializing database:', error);
-    toast({
-      title: "Database initialization failed",
-      description: (error as any)?.message || "An unknown error occurred",
-      variant: "destructive",
-    });
+    // toast({
+    //   title: "Database initialization failed",
+    //   description: (error as any)?.message || "An unknown error occurred",
+    //   variant: "destructive",
+    // });
     return { success: false, error };
   }
 }
@@ -67,11 +67,11 @@ export async function fetchUniversities() {
     const { data, error } = await supabase
       .from('universities')
       .select('*');
-    
+
     if (error) {
       throw error;
     }
-    
+
     return { success: true, data };
   } catch (error) {
     console.error('Error fetching universities:', error);
@@ -87,11 +87,11 @@ export async function fetchUniversityById(id: number) {
       .select('*')
       .eq('id', id)
       .single();
-    
+
     if (error) {
       throw error;
     }
-    
+
     return { success: true, data };
   } catch (error) {
     console.error(`Error fetching university with ID ${id}:`, error);
@@ -105,11 +105,11 @@ export async function saveStudentInquiry(inquiry: any) {
     const { error } = await supabase
       .from('inquiries')
       .insert([inquiry]);
-    
+
     if (error) {
       throw error;
     }
-    
+
     return { success: true };
   } catch (error) {
     console.error('Error saving student inquiry:', error);
