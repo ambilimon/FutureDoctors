@@ -140,13 +140,13 @@ const ApplyNowPage = () => {
         <section ref={sectionRef} className="container mx-auto px-4 py-16">
           <div className="max-w-3xl mx-auto text-center mb-16">
             <div className="inline-block px-4 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium mb-4 section-animate">
-              Admission 2025
+              Admission 2026
             </div>
             <h2 className="text-3xl md:text-4xl font-bold mb-6 section-animate stagger-1">
               Start Your MBBS Journey Abroad Today
             </h2>
             <p className="text-gray-600 section-animate stagger-2">
-              Admissions for MBBS 2025 are now open. Secure your seat with minimal documentation 
+              Admissions for MBBS 2026 are now open. Secure your seat with minimal documentation 
               and expert guidance from our counselors.
             </p>
           </div>
