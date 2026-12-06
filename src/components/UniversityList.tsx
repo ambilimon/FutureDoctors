@@ -95,7 +95,7 @@ const UniversityList = ({ onEdit, searchQuery = "", viewMode = "grid" }: Univers
       setUniversities(sampleUniversities);
       setLoading(false);
     }
-  }, []);
+  }, [toast]);
 
   const handleDelete = (id: number) => {
     try {
