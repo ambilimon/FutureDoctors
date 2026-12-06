@@ -13,43 +13,13 @@ import { toast } from "@/components/ui/use-toast";
 import { useQuery } from "@tanstack/react-query";
 import { universities } from "@/data/universities";
 import { University } from "@/types/university";
-import Gallery, { GalleryItem } from "@/components/Gallery";
+import StudentGalleryMarquee from "@/components/StudentGalleryMarquee";
 
-// Sample gallery items - replace with your actual content
-const galleryItems: GalleryItem[] = [
-  {
-    id: "1",
-    type: "image" as const,
-    thumbnail: "/GALLERY PHOTOS/gallery-photo-1.jpg",
-    fullSize: "/GALLERY PHOTOS/gallery-photo-1.jpg",
-    title: "Student Celebration",
-    description: "Our medical students celebrating their achievements",
-  },
-  {
-    id: "2",
-    type: "image" as const,
-    thumbnail: "/GALLERY PHOTOS/gallery-photo-2.jpg",
-    fullSize: "/GALLERY PHOTOS/gallery-photo-2.jpg",
-    title: "Group Photo Session",
-    description: "Students gathered for a memorable photo session",
-  },
-  {
-    id: "3",
-    type: "image" as const,
-    thumbnail: "/GALLERY PHOTOS/gallery-photo-3.jpg",
-    fullSize: "/GALLERY PHOTOS/gallery-photo-3.jpg",
-    title: "Campus Life",
-    description: "Students enjoying their time on campus",
-  },
-  {
-    id: "4",
-    type: "image" as const,
-    thumbnail: "/GALLERY PHOTOS/gallery-photo-4.jpg",
-    fullSize: "/GALLERY PHOTOS/gallery-photo-4.jpg",
-    title: "Student Activities",
-    description: "Medical students participating in various activities",
-  }
-];
+// New Future Doctors student photos (gallery-photo-27 .. 78)
+const studentPhotos = Array.from(
+  { length: 52 },
+  (_, i) => `/GALLERY PHOTOS/gallery-photo-${i + 27}.jpg`,
+);
 
 const Index = () => {
   // Fetch universities data with retry logic and fallback
@@ -127,7 +97,7 @@ const Index = () => {
         <HeroSection />
         <WhyMBBSAbroad />
         <UniversitySection universities={(universitiesData || universities) as University[]} />
-        <Gallery items={galleryItems} isHomePage={true} />
+        <StudentGalleryMarquee images={studentPhotos} />
         <FeaturedUniversity />
         <ApplicationSection />
         <WebinarPromoSection />
