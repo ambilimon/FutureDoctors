@@ -88,8 +88,21 @@ const Footer: React.FC = () => {
               <div className="flex items-center space-x-2">
                 <FaMapPin size={24} className="text-gray-400" />
                 <address className="not-italic hover:text-blue-600">
-                  #79khb colony, 2nd phase opposite Karnataka bank, Gopal, Shimoga -577205.
+                  <span className="font-semibold">Shimoga:</span> #79khb colony, 2nd phase opposite Karnataka bank, Gopal, Shimoga -577205.
                 </address>
+              </div>
+              <div className="flex items-start space-x-2">
+                <FaMapPin size={24} className="text-gray-400 shrink-0" />
+                <div>
+                  <address className="not-italic hover:text-blue-600">
+                    <span className="font-semibold">Vijayawada Branch:</span> #40-9-64-65, Flat No.201, Kalanagar, Register Office Road, Near Benz Circle, Vijayawada East, NTR District - 520010.
+                  </address>
+                  <div className="mt-1">
+                    <a href="tel:+919392132949" className="hover:text-blue-600">+91 9392132949</a>
+                    {" | "}
+                    <a href="tel:+919390601980" className="hover:text-blue-600">+91 9390601980</a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

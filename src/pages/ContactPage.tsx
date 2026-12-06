@@ -51,8 +51,24 @@ const ContactPage = () => {
                       <div className="flex items-start space-x-2">
                         <MapPin className="h-6 w-6 mt-1 text-primary" />
                         <p className="text-gray-600">
-                          #79khb colony, 2nd phase opposite Karnataka bank, Gopal, Shimoga -577205.
+                          <span className="font-semibold text-gray-800">Shimoga:</span> #79khb colony, 2nd phase opposite Karnataka bank, Gopal, Shimoga -577205.
                         </p>
+                      </div>
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold mb-2">Vijayawada Branch</h3>
+                      <div className="flex items-start space-x-2">
+                        <MapPin className="h-6 w-6 mt-1 text-primary shrink-0" />
+                        <div className="text-gray-600">
+                          <p>
+                            #40-9-64-65, Flat No.201, Kalanagar, Register Office Road, Near Benz Circle, Vijayawada East, NTR District, Pincode - 520010.
+                          </p>
+                          <p className="mt-2">
+                            <a href="tel:+919392132949" className="hover:text-primary">+91 9392132949</a>
+                            {" | "}
+                            <a href="tel:+919390601980" className="hover:text-primary">+91 9390601980</a>
+                          </p>
+                        </div>
                       </div>
                     </div>
                     <div>
