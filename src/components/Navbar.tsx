@@ -52,6 +52,7 @@ const Navbar = () => {
   const navLinks = [
     { href: "/", label: "Home" },
     { href: "/universities", label: "Universities" },
+    { href: "/gallery", label: "Gallery" },
     { href: "/apply-now", label: "Apply Now" },
     { href: "/contact", label: "Contact" },
   ];
