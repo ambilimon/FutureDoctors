@@ -7,7 +7,6 @@ import FeaturedUniversity from "@/components/FeaturedUniversity";
 import ApplicationSection from "@/components/ApplicationSection";
 import WebinarPromoSection from "@/components/WebinarPromoSection";
 import Footer from "@/components/Footer";
-import { initializeDatabase, University as DbUniversity } from "@/lib/database";
 import { supabase } from "@/lib/supabase";
 import { toast } from "@/components/ui/use-toast";
 import { useQuery } from "@tanstack/react-query";
@@ -66,11 +65,6 @@ const Index = () => {
 
   // Intersection Observer for animations
   useEffect(() => {
-    // Initialize database connection when data is available
-    if (universitiesData) {
-      initializeDatabase(universitiesData as unknown as DbUniversity[]);
-    }
-    
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
