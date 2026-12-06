@@ -2,7 +2,7 @@ import Gallery, { GalleryItem } from "@/components/Gallery";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-const galleryItems: GalleryItem[] = Array.from({ length: 26 }, (_, i) => ({
+const galleryItems: GalleryItem[] = Array.from({ length: 78 }, (_, i) => ({
   id: String(i + 1),
   type: "image" as const,
   thumbnail: `/GALLERY PHOTOS/gallery-photo-${i + 1}.jpg`,
