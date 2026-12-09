@@ -1,3 +1,4 @@
+import { matchesUniversityBudget } from '@/utils/universityBudget';
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -32,6 +33,7 @@ export type Filters = {
   maxFee: number;
   facilities: string[];
   currency?: string;
+  budgetActive?: boolean;
 };
 
 const UniversitiesPage = () => {
@@ -89,13 +91,7 @@ const UniversitiesPage = () => {
       }
     }
 
-    // Filter by fee range
-    if (university.tuitionFee) {
-      if ((university.tuitionFee.amount || 0) < filters.minFee || 
-          (university.tuitionFee.amount || 0) > filters.maxFee) {
-        return false;
-      }
-    }
+    if (!matchesUniversityBudget(university.tuitionFee, filters)) return false;
 
     // Filter by facilities if any selected
     if (filters.facilities.length > 0 && university.facilities) {

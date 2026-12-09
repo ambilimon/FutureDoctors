@@ -1,3 +1,5 @@
+import UniversityProfileCard from './UniversityProfileCard';
+import { getUniversityProfile } from '@/data/universityProfiles';
 import { MapPin, Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -30,6 +32,9 @@ export function UniversityCard({ university, viewMode }: UniversityCardProps) {
     rating = 4.5,
     category = "Medical",
   } = university;
+
+  const profile = getUniversityProfile(id);
+  if (profile) return <UniversityProfileCard profile={profile} viewMode={viewMode} />;
 
   // Use a consistent array for features/facilities
   const displayFacilities = facilities.length > 0 ? facilities : (university.features || []);

@@ -97,6 +97,7 @@ export function BudgetRangeSlider({
             <SelectItem value="€">€ EUR</SelectItem>
             <SelectItem value="£">£ GBP</SelectItem>
             <SelectItem value="₹">₹ INR</SelectItem>
+            <SelectItem value="RUB">RUB</SelectItem>
           </SelectContent>
         </Select>
       </div>

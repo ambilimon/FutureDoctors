@@ -1,3 +1,5 @@
+import { getUniversityProfile } from '@/data/universityProfiles';
+import UniversityProfileCard from './UniversityProfileCard';
 import { useEffect, useRef } from "react";
 import { College } from "./CollegeCard";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -48,12 +50,14 @@ const CountryUniversitySection = ({ countryName, colleges }: CountryUniversitySe
           <div className="flex gap-2">
             <button
               onClick={() => scroll('left')}
+              aria-label="Previous universities"
               className="p-2 rounded-full bg-white border border-gray-200 hover:bg-gray-50 transition-colors"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               onClick={() => scroll('right')}
+              aria-label="Next universities"
               className="p-2 rounded-full bg-white border border-gray-200 hover:bg-gray-50 transition-colors"
             >
               <ChevronRight className="w-5 h-5" />
@@ -65,7 +69,10 @@ const CountryUniversitySection = ({ countryName, colleges }: CountryUniversitySe
           ref={scrollContainerRef}
           className="flex overflow-x-auto gap-6 pb-4 scroll-smooth hide-scrollbar section-animate"
         >
-          {colleges.map((college) => (
+          {colleges.map((college) => {
+            const profile = getUniversityProfile(college.id);
+            if (profile) return <div key={college.id} className="w-[300px] flex-none md:w-[350px]"><UniversityProfileCard profile={profile} /></div>;
+            return (
             <div
               key={college.id}
               className="flex-none w-[300px] md:w-[350px] bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all duration-300 transform hover:-translate-y-1"
@@ -104,7 +111,7 @@ const CountryUniversitySection = ({ countryName, colleges }: CountryUniversitySe
                 </a>
               </div>
             </div>
-          ))}
+          ); })}
         </div>
 
         {colleges.length === 0 && (

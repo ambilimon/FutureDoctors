@@ -16,9 +16,9 @@ const MBBSBulgariaPage = () => {
     eligibilityCriteria: "50% in PCB (Physics, Chemistry, Biology) in 12th",
     advantages: [
       { text: "EU-recognized medical degrees with global acceptance" },
-      { text: "Affordable tuition fees (€5,000-8,000 per year)" },
+      { text: "Pleven tuition of €9,000 per year in the supplied fee sheet" },
       { text: "English medium instruction throughout the program" },
-      { text: "No entrance examination required for admission" },
+      { text: "Pleven admission includes Biology and Chemistry entry exams" },
       { text: "Modern infrastructure and state-of-the-art facilities" },
       { text: "Safe and friendly environment for international students" },
       { text: "Opportunity to work in EU countries after graduation" },
@@ -30,7 +30,7 @@ const MBBSBulgariaPage = () => {
       name: "Medical University Pleven",
       country: "Bulgaria",
       city: "Pleven",
-      tuitionFee: 7000,
+      tuitionFee: 9000,
         currency: "EUR",
       image: "/UNIVERSITY IMAGES/BULGARIA/PLEVEN.jpg",
         facilities: ["Modern Laboratories", "Digital Library", "Simulation Center", "University Hospital", "Research Centers"],
@@ -49,7 +49,7 @@ const MBBSBulgariaPage = () => {
                   },
                   {
                     step: "Entrance Examination",
-                    desc: "Some universities may conduct admission tests in Biology and Chemistry, while others offer direct admission based on academic records."
+                    desc: "Medical University Pleven requires Biology and Chemistry entry exams. Confirm the applicable requirements for your intake."
                   },
                   {
                     step: "Acceptance Letter",
@@ -83,11 +83,11 @@ const MBBSBulgariaPage = () => {
       { text: "Police Clearance Certificate" }
     ],
     feeStructure: [
-      { name: "Tuition Fee (per year)", cost: "5,000 - 8,000 EUR" },
-      { name: "Hostel Fee (per year)", cost: "1,500 - 2,500 EUR" },
-      { name: "Food Expenses (per month)", cost: "150 - 250 EUR" },
-      { name: "Miscellaneous (per year)", cost: "800 - 1,200 EUR" },
-      { name: "Total Cost for 6 Years", cost: "Approx. 35,000 - 50,000 EUR", isHighlighted: true }
+      { name: "Tuition Fee (per year)", cost: "9,000 EUR (Pleven supplied sheet)" },
+      { name: "Hostel Fee (per month)", cost: "250 EUR/month (Pleven supplied sheet)" },
+      { name: "Food Expenses (per month)", cost: "150 - 200 EUR (Pleven supplied sheet)" },
+      { name: "Other charges", cost: "See Pleven profile for itemised mandatory extras" },
+      { name: "Tuition Total for 6 Years", cost: "54,000 EUR tuition only (Pleven supplied sheet)", isHighlighted: true }
     ],
     faqs: [
       {
@@ -96,7 +96,7 @@ const MBBSBulgariaPage = () => {
       },
       {
         question: "What is the cost of studying MBBS in Bulgaria?",
-        answer: "The tuition fees for MBBS in Bulgaria range from €5,000 to €8,000 per year, depending on the university. Living expenses are approximately €300-400 per month, making it more affordable than many Western European countries."
+        answer: "The supplied Pleven sheet quotes €9,000 per year for tuition, with hostel and living expenses charged separately. Confirm current fees before applying."
       },
       {
         question: "Is NEET required for MBBS admission in Bulgaria?",

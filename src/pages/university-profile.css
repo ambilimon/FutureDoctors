@@ -1,0 +1,18 @@
+.university-profile .profile-hero { min-height: min(680px, calc(100svh - 72px)); }
+.university-profile .profile-eyebrow { color: #1d4ed8; font-size: .75rem; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
+.university-profile .profile-enter { animation: profile-arrive .65s ease-out both; }
+.university-profile .profile-enter + .profile-enter { animation-delay: .1s; }
+.university-profile .profile-reveal { transition: opacity .6s ease, transform .6s ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .university-profile .profile-reveal:not(.profile-visible) { opacity: .25; transform: translateY(16px); }
+}
+@keyframes profile-arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 767px) {
+  .university-profile .profile-hero { min-height: 0; }
+  body:has(.profile-mobile-cta) > #root a[aria-label="Chat on WhatsApp"] { bottom: calc(6rem + env(safe-area-inset-bottom)); width: 3rem; height: 3rem; right: 1rem; }
+  .profile-mobile-cta { padding-bottom: max(.75rem, env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .university-profile *, .university-profile *::before, .university-profile *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  html:has(.university-profile) { scroll-behavior: auto; }
+}

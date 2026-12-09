@@ -1,3 +1,5 @@
+import { profileCatalogueEntries } from './universityProfiles';
+
 export interface University {
   id: string;
   name: string;
@@ -548,26 +550,8 @@ export const universities: University[] = [
     intake: ["September"]
   },
 
-  // BULGARIA
-  {
-    id: "27",
-    name: "Medical University Pleven",
-    country: "Bulgaria",
-    city: "Pleven",
-    established: "1974",
-    description: "Modern medical university with advanced training facilities.",
-    tuitionFee: {
-      amount: 6000,
-      currency: "USD"
-    },
-    duration: "6 years",
-    language: "English",
-    recognition: ["WHO", "MCI", "ECFMG"],
-    facilities: ["Virtual Medical Center", "Modern Labs", "University Hospital"],
-    image: "/UNIVERSITY IMAGES/BULGARIA/PLEVEN.jpg",
-    hostelAvailable: true,
-    intake: ["September"]
-  },
+  // Supplied university profiles (Pleven keeps its existing ID).
+  ...profileCatalogueEntries,
 
   // BOSNIA
   {

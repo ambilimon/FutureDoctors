@@ -23,7 +23,7 @@ interface FilterSidebarProps {
 }
 
 export function FilterSidebar({ filters, setFilters, onClose }: FilterSidebarProps) {
-  const [priceRange, setPriceRange] = useState<[number, number]>([filters.minFee, filters.maxFee]);
+  const priceRange: [number, number] = [filters.minFee, filters.maxFee];
   const [countriesOpen, setCountriesOpen] = useState(true);
   const [facilitiesOpen, setFacilitiesOpen] = useState(true);
   const [countries, setCountries] = useState<string[]>([]);
@@ -35,9 +35,9 @@ export function FilterSidebar({ filters, setFilters, onClose }: FilterSidebarPro
   }, []);
 
   const handlePriceChange = (values: [number, number]) => {
-    setPriceRange(values);
     setFilters({
       ...filters,
+      budgetActive: true,
       minFee: values[0],
       maxFee: values[1],
     });
@@ -47,6 +47,9 @@ export function FilterSidebar({ filters, setFilters, onClose }: FilterSidebarPro
     setFilters({
       ...filters,
       currency,
+      budgetActive: true,
+      minFee: 0,
+      maxFee: currency === "RUB" || currency === "₹" ? 1000000 : 50000,
     });
   };
 
@@ -80,7 +83,6 @@ export function FilterSidebar({ filters, setFilters, onClose }: FilterSidebarPro
       facilities: [],
       currency: "$",
     });
-    setPriceRange([defaultMinFee, defaultMaxFee]);
   };
 
   // Add Indian Food to the facilities list if it's not already included
@@ -109,9 +111,10 @@ export function FilterSidebar({ filters, setFilters, onClose }: FilterSidebarPro
             {/* Budget filter */}
             <div className="space-y-3">
               <h3 className="font-medium">Budget Range</h3>
+              <p className="text-xs text-muted-foreground">All currencies shown until you set a budget. Then only fees in the selected currency are matched; no currency conversion is applied.</p>
               <BudgetRangeSlider
                 minValue={0}
-                maxValue={50000}
+                maxValue={filters.currency === "RUB" || filters.currency === "₹" ? 1000000 : 50000}
                 step={1000}
                 value={priceRange}
                 onChange={handlePriceChange}

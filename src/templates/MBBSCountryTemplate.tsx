@@ -1,3 +1,5 @@
+import { universityProfiles } from '@/data/universityProfiles';
+import UniversityProfileCard from '@/components/UniversityProfileCard';
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -90,6 +92,18 @@ export default function MBBSCountryTemplate({
     console.log("MBBSCountryTemplate mounted for:", countryName);
     window.scrollTo(0, 0);
   }, [countryName]);
+
+  const countryProfiles = universityProfiles.filter(profile => profile.country === countryName);
+  const medicalProfiles = countryProfiles.filter(profile => profile.programme !== 'Veterinary Medicine');
+  const veterinaryProfiles = countryProfiles.filter(profile => profile.programme === 'Veterinary Medicine');
+  const displayedColleges: College[] = [
+    ...colleges.filter(college => !countryProfiles.some(profile => Number(profile.id) === college.id)),
+    ...medicalProfiles.map(profile => ({
+      id: Number(profile.id), name: profile.name, country: profile.country, city: profile.city,
+      tuitionFee: profile.firstYear.amount, currency: profile.firstYear.currency,
+      image: profile.image, facilities: [], rating: 0, description: profile.introduction,
+    })),
+  ];
 
   if (!countryName || !heroImage) {
     console.error("Missing required props:", { countryName, heroImage });
@@ -200,9 +214,20 @@ export default function MBBSCountryTemplate({
             {/* Top Universities Section */}
           <CountryUniversitySection 
             countryName={countryName}
-            colleges={colleges}
+            colleges={displayedColleges}
           />
             
+            {veterinaryProfiles.length > 0 && (
+              <section className="mb-16">
+                <p className="mb-2 text-sm font-medium text-blue-700">A separate animal-health pathway</p>
+                <h2 className="mb-3 text-3xl font-bold">Veterinary Medicine in {countryName}</h2>
+                <p className="mb-6 text-gray-600">Explore veterinary education separately from human medicine and MBBS programmes.</p>
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {veterinaryProfiles.map(profile => <UniversityProfileCard key={profile.id} profile={profile} />)}
+                </div>
+              </section>
+            )}
+
             {/* MBBS Admission Process */}
             <section className="mb-12">
               <h2 className="text-3xl font-bold mb-6">Admission Process for MBBS in {countryName}</h2>

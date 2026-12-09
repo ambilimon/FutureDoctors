@@ -1,8 +1,10 @@
 import { useParams } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { universities } from "@/data/universities";
 import { medicalUniversities } from "@/data/medical-universities";
 import CountryUniversityList from "@/components/CountryUniversityList";
+import { UniversityCard } from "@/components/UniversityCard";
 import StudentInquiryForm from "@/components/StudentInquiryForm";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -100,9 +102,12 @@ const CountryPage = () => {
     : "";
 
   // Filter universities for the selected country
-  const universitiesForCountry = medicalUniversities.filter(
+  const universitiesForCountry = universities.filter(
     (uni) => uni.country.toLowerCase().trim() === normalizedCountry
   );
+
+  const useCatalogue = normalizedCountry === 'russia' || normalizedCountry === 'bulgaria';
+  const legacyUniversities = medicalUniversities.filter(uni => uni.country.toLowerCase() === normalizedCountry);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -176,11 +181,15 @@ const CountryPage = () => {
             <h2 className="text-2xl font-bold mb-6">
               Medical Universities in {displayCountry}
             </h2>
-            {universitiesForCountry.length > 0 ? (
-              <CountryUniversityList
-                universities={universitiesForCountry}
-                country={displayCountry}
-              />
+            {!useCatalogue ? (
+              <CountryUniversityList universities={legacyUniversities} country={displayCountry} />
+            ) : universitiesForCountry.length > 0 ? (
+              <>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {universitiesForCountry.filter(university => university.category !== 'Veterinary').map(university => <UniversityCard key={university.id} university={university} viewMode="grid" />)}
+              </div>
+              {universitiesForCountry.some(university => university.category === 'Veterinary') && <section className="mt-10"><h3 className="mb-4 text-2xl font-semibold">Veterinary Medicine in {displayCountry}</h3><p className="mb-6 text-gray-600">Animal-health programmes, separate from MBBS.</p><div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{universitiesForCountry.filter(university => university.category === 'Veterinary').map(university => <UniversityCard key={university.id} university={university} viewMode="grid" />)}</div></section>}
+              </>
             ) : (
               <p>
                 No universities listed yet for {displayCountry}. Please check

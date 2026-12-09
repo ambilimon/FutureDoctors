@@ -1,3 +1,5 @@
+import UniversityProfilePage from './UniversityProfilePage';
+import { getUniversityProfile } from '@/data/universityProfiles';
 import { useEffect, useState } from "react";
 import { useParams, Link, useLocation, useNavigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
@@ -92,6 +94,9 @@ const UniversityDetailsPage = () => {
     window.scrollTo(0, 0);
   }, [id]);
   
+  const profile = getUniversityProfile(id);
+  if (profile) return <UniversityProfilePage profile={profile} />;
+
   if (!university) {
     return (
       <div className="min-h-screen flex flex-col">
