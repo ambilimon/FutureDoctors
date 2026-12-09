@@ -54,6 +54,7 @@ const Footer: React.FC = () => {
               <li><Link to="/mbbs-in-kyrgyzstan" className="text-gray-400 hover:text-white transition duration-300">Kyrgyzstan</Link></li>
               <li><Link to="/mbbs-in-malaysia" className="text-gray-400 hover:text-white transition duration-300">Malaysia</Link></li>
               <li><Link to="/mbbs-in-nepal" className="text-gray-400 hover:text-white transition duration-300">Nepal</Link></li>
+              <li><Link to="/mbbs-in-vietnam" className="text-gray-400 hover:text-white transition duration-300">Vietnam</Link></li>
             </ul>
           </div>
           

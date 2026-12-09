@@ -362,6 +362,7 @@ const ApplyNowPage = () => {
                         <option value="kyrgyzstan">Kyrgyzstan</option>
                         <option value="malaysia">Malaysia</option>
                         <option value="nepal">Nepal</option>
+                        <option value="vietnam">Vietnam</option>
                         <option value="other">Other</option>
                       </select>
                       <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">

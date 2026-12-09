@@ -7,14 +7,21 @@ export interface FeeRow {
   currency: FeeCurrency;
   inr: number;
 }
+export interface YearlyFeeRow extends FeeRow {
+  knownExtras: number;
+  knownExtrasNote: string;
+}
 export interface UniversityProfile {
   id: string;
   name: string;
-  country: 'Bulgaria' | 'Russia';
+  country: 'Bulgaria' | 'Russia' | 'Vietnam';
   city: string;
   programme: 'Medicine' | 'General Medicine' | 'Veterinary Medicine';
   image: string;
   imageCaption: string;
+  imageCredit?: { author: string; sourceUrl: string; licenseUrl: string };
+  yearlyFees?: YearlyFeeRow[];
+  yearlyBudgetNote?: string;
   introduction: string;
   teaching: string;
   schedule: string;
@@ -36,6 +43,114 @@ const russianImage = '/UNIVERSITY IMAGES/RUSSIA/Russia.jpg';
 const russianCaption = 'Destination photograph: Moscow, Russia. Not a campus photograph.';
 const otc: FeeRow = { label: 'Mandatory first-year OTC charge', amount: 300, currency: 'USD', inr: 0 };
 const rubExchange = 'Sheet estimates: RUB 1 = ₹1 in year 1; RUB 1 = ₹0.90 in subsequent years.';
+
+export const vietnamImage = '/UNIVERSITY IMAGES/VIETNAM/ha-long-bay.jpg';
+export const vietnamImageCaption = 'Ha Long Bay, Vietnam · destination photograph, not campus';
+export const vietnamImageCredit = {
+  author: 'Thomas Hirsch / Ravn',
+  sourceUrl: 'https://commons.wikimedia.org/wiki/File:Halong_Bay_in_Vietnam.jpg',
+  licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+};
+
+interface VietnamUniversityInput {
+  id: string;
+  name: string;
+  city: string;
+  first: number;
+  later: number;
+  total: number;
+  otc: number;
+  firstYearHostel?: boolean;
+  teaching: string;
+  introduction: string;
+  officialUrl: string;
+  sourceName: string;
+  living: string[];
+  annualLiving: (year: number) => number;
+  annualLivingNote: (year: number) => string;
+  budgetNote: string;
+}
+
+function createVietnamProfile(input: VietnamUniversityInput): UniversityProfile {
+  return {
+    id: input.id, name: input.name, city: input.city, country: 'Vietnam', programme: 'Medicine',
+    image: vietnamImage, imageCaption: vietnamImageCaption, imageCredit: vietnamImageCredit,
+    introduction: input.introduction, teaching: input.teaching,
+    schedule: '6-year fee schedule · confirm programme details',
+    inclusion: input.firstYearHostel ? 'College fees + first-year hostel' : 'College fees only',
+    firstYear: { label: `Year 1 · college fees${input.firstYearHostel ? ' + hostel' : ''}`, amount: input.first, currency: 'USD', inr: input.first * 80 },
+    semester: { label: 'Each semester · semesters 3–12', amount: input.later / 2, currency: 'USD', inr: input.later * 40 },
+    semesterCount: 10,
+    yearlyFees: Array.from({ length: 6 }, (_, index) => {
+      const year = index + 1;
+      const amount = year === 1 ? input.first : input.later;
+      return {
+        label: `Year ${year}${year === 1 && input.firstYearHostel ? ' · hostel included' : ''}`,
+        amount, currency: 'USD', inr: amount * 80,
+        knownExtras: input.annualLiving(year) + (year === 1 ? input.otc : 0),
+        knownExtrasNote: input.annualLivingNote(year) + (year === 1 ? ` Mandatory first-year OTC: US$${input.otc}.` : ''),
+      };
+    }),
+    yearlyBudgetNote: input.budgetNote,
+    total: `USD ${input.total.toLocaleString('en-IN')}`, totalInr: input.total * 80,
+    totalNote: `Six-year college-fee schedule total.${input.firstYearHostel ? ' Includes hostel in year 1 only.' : ''} Additional costs are separate.`,
+    extras: [{ label: 'Mandatory first-year OTC charge', amount: input.otc, currency: 'USD', inr: input.otc * 80 }],
+    living: input.living,
+    exchangeNote: 'Sheet estimate: USD 1 = ₹80. Annual college fees combine two semesters; first-year annual packages are counted once.',
+    officialUrl: input.officialUrl, sourceName: input.sourceName,
+  };
+}
+
+const vietnamInputs: VietnamUniversityInput[] = [
+  {
+    id: '52', name: 'Nam Can Tho University', city: 'Can Tho', first: 7650, later: 5450, total: 34900, otc: 300,
+    introduction: 'Explore medicine in Can Tho with college fees shown year by year, so you can see the higher first-year amount and plan for the years ahead.',
+    teaching: 'The university lists an international medicine pathway in English. Confirm the applicable intake and clinical language requirements.',
+    officialUrl: 'https://nctu.edu.vn/eng/international-programs/international-medicine', sourceName: 'NAM CAN THO UNIVERSITY.pdf',
+    living: ['Mess: US$1,200 (≈ ₹96,000); billing period not specified.', 'Hostel: US$600 (≈ ₹48,000); billing period not specified.'],
+    annualLiving: () => 0,
+    annualLivingNote: () => 'Hostel and mess excluded: billing periods need confirmation.',
+    budgetNote: 'Hostel and mess billing periods are unspecified. Known yearly subtotals exclude both until confirmed.',
+  },
+  {
+    id: '53', name: 'University of Health Sciences, VNU-HCM', city: 'Ho Chi Minh City', first: 7000, later: 5600, total: 35000, otc: 250, firstYearHostel: true,
+    introduction: 'Consider medicine at the University of Health Sciences, VNU-HCM, with a first-year college-and-hostel package and subsequent college fees separated clearly.',
+    teaching: 'Confirm the teaching language, international programme availability and clinical language requirements for your intended intake directly with the university.',
+    officialUrl: 'https://www.uhsvnu.edu.vn/en', sourceName: 'UNIVERSITY OF HEALTH SCIENCES.pdf',
+    living: ['Mess: US$1,200/year (≈ ₹96,000/year).', 'Hostel is included in the first-year package.', 'From year 2, the sheet quotes US$600 for hostel but does not specify its billing period. Confirm before annualising.'],
+    annualLiving: () => 1200,
+    annualLivingNote: year => year === 1 ? 'Mess: US$1,200/year; hostel already included in college package.' : 'Mess: US$1,200/year. Later hostel excluded: confirm billing period.',
+    budgetNote: 'First-year hostel is included once. Year 2–6 subtotals exclude later hostel charges because the US$600 billing period is unspecified.',
+  },
+  {
+    id: '54', name: 'Buon Ma Thuot Medical University', city: 'Buon Ma Thuot', first: 4500, later: 4500, total: 27000, otc: 300,
+    introduction: 'Explore a medical pathway in Buon Ma Thuot with consistent yearly college fees and a separately itemised accommodation-and-meals package.',
+    teaching: 'The university advertises a six-year Doctor of Medicine programme in English. Confirm the requirements for your intended intake.',
+    officialUrl: 'https://internationalstudents.bmu.edu.vn/', sourceName: 'BUON MA THOUT MEDICAL UNIVERSITY.pdf',
+    living: ['AC accommodation, breakfast, lunch, dinner, library access, electricity and amenities: US$1,250/semester.', 'Annual accommodation-and-meals equivalent: US$2,500 (≈ ₹2,00,000), calculated as two semesters.'],
+    annualLiving: () => 2500, annualLivingNote: () => 'Accommodation + meals: US$1,250 × 2 semesters = US$2,500/year.',
+    budgetNote: 'Known subtotals include college fees, the quoted accommodation-and-meals package and first-year OTC. Flights, services and other unquoted costs remain excluded.',
+  },
+  {
+    id: '55', name: 'Duy Tan University', city: 'Da Nang', first: 5700, later: 5700, total: 34200, otc: 300,
+    introduction: 'Plan your medical studies in Da Nang with a six-year college-fee schedule and a separately quoted annual accommodation-and-meals package.',
+    teaching: 'The university has a Faculty of Medicine. Confirm the teaching language, programme duration and clinical requirements for your intended international intake.',
+    officialUrl: 'https://duytan.edu.vn/the-faculty-of-medicine/the-faculty-of-medicine-664', sourceName: 'DUY TAN UNIVERSITY VIETNAM.pdf',
+    living: ['AC accommodation, breakfast, lunch, dinner, library access, electricity and amenities: US$2,500/year (≈ ₹2,00,000/year).'],
+    annualLiving: () => 2500, annualLivingNote: () => 'Accommodation + meals: US$2,500/year.',
+    budgetNote: 'Known subtotals include college fees, the quoted accommodation-and-meals package and first-year OTC. Flights, services and other unquoted costs remain excluded.',
+  },
+  {
+    id: '56', name: 'Hong Bang International University', city: 'Ho Chi Minh City', first: 7000, later: 5600, total: 35000, otc: 250, firstYearHostel: true,
+    introduction: 'Explore Hong Bang’s international medicine pathway with a clear view of first-year college-and-hostel fees and the separate costs in later years.',
+    teaching: 'The university lists a six-year International Medical Doctor programme taught in English. Confirm the applicable intake and clinical language requirements.',
+    officialUrl: 'https://hiu.vn/en/medical-doctor-program/', sourceName: 'HONGBANG INTERNATIONAL UNIVERSITY.pdf',
+    living: ['Private hostel is included in the first-year package.', 'Mess for year 1: US$1,200 (≈ ₹96,000). Later-year mess fees are not stated.', 'Hostel from year 2: US$600/year (≈ ₹48,000/year).'],
+    annualLiving: year => year === 1 ? 1200 : 600,
+    annualLivingNote: year => year === 1 ? 'First-year mess: US$1,200; private hostel already included.' : 'Hostel: US$600/year. Later-year meals are unquoted and excluded.',
+    budgetNote: 'First-year private hostel is included once. Later-year subtotals include hostel but exclude meals, which the sheet does not quote for years 2–6.',
+  },
+];
 
 export const universityProfiles: UniversityProfile[] = [
   {
@@ -107,6 +222,7 @@ export const universityProfiles: UniversityProfile[] = [
     extras: [otc], living: ['Hostel is included in the supplied academic fee schedule.', 'Food and day-to-day living costs are not itemised in the sheet.'],
     exchangeNote: rubExchange, officialUrl: 'https://spbguvmums.ru/eng', sourceName: 'SAINT PETERSBURG STATE UNIVERSITY VETERINARY UPDATED 25-08-2026.pdf',
   },
+  ...vietnamInputs.map(createVietnamProfile),
 ];
 
 export const getUniversityProfile = (id: string | number | undefined) =>

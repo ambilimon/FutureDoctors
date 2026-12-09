@@ -1,3 +1,4 @@
+import MBBSVietnamPage from './pages/MBBSVietnamPage';
 import {
   BrowserRouter,
   Route,
@@ -85,11 +86,13 @@ const App = () => (
           } />
           <Route path="/dynamic-university/:id" element={<DynamicUniversityPage />} />
           <Route path="/auth" element={<AuthPage />} />
+          <Route path="/country/vietnam" element={<Navigate to="/mbbs-in-vietnam" replace />} />
           <Route path="/country/:country" element={<CountryPage />} />
           <Route path="/webinar" element={<WebinarPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/resources/guides" element={<UniversityGuidesPage />} />
           <Route path="/resources/tools" element={<DecisionToolsPage />} />
+          <Route path="/mbbs-in-vietnam" element={<MBBSVietnamPage />} />
           <Route path="/mbbs-in-russia" element={<MBBSRussiaPage />} />
           <Route path="/mbbs-in-georgia" element={<MBBSGeorgiaPage />} />
           <Route path="/mbbs-in-philippines" element={<MBBSPhilippinesPage />} />

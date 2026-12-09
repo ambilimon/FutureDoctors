@@ -1,3 +1,4 @@
+import UniversityImageCaption from './UniversityImageCaption';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -11,9 +12,9 @@ export default function UniversityProfileCard({ profile, viewMode = 'grid' }: {
     <article className={`group overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition-shadow hover:shadow-md ${viewMode === 'list' ? 'md:flex' : 'flex h-full flex-col'}`}>
       <div className={viewMode === 'list' ? 'md:w-1/3 md:shrink-0' : ''}>
       <Link to={`/university-details/${profile.id}`} className="block overflow-hidden" tabIndex={-1} aria-hidden="true">
-        <img src={profile.image} alt={profile.id === '27' ? 'Medical University Pleven campus' : 'Moscow, Russia — destination photograph'} loading="lazy" className="aspect-[16/9] w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105 motion-reduce:transition-none" />
+        <img src={profile.image} alt={profile.imageCaption} loading="lazy" className="aspect-[16/9] w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105 motion-reduce:transition-none" />
       </Link>
-      {profile.country === 'Russia' && <p className="border-b border-gray-100 px-4 py-2 text-[10px] leading-relaxed text-gray-500">Moscow, Russia · destination photograph, not campus</p>}
+      {profile.country !== 'Bulgaria' && <UniversityImageCaption caption={profile.imageCaption} credit={profile.imageCredit} className="border-b border-gray-100 px-4 py-2 text-[10px] leading-relaxed text-gray-500" />}
       </div>
       <div className="flex flex-1 flex-col p-5">
         <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-blue-700">{profile.programme}</p>

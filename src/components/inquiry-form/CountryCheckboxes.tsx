@@ -3,10 +3,11 @@ import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/comp
 import { Control } from "react-hook-form";
 import { StudentInquiryFormValues } from "./types";
 import { medicalUniversities } from "@/data/medical-universities";
+import { universityProfiles } from "@/data/universityProfiles";
 
 // Extract unique countries from medical universities
 const getUniqueCountries = () => {
-  const countries = medicalUniversities.map(uni => uni.country);
+  const countries = [...medicalUniversities.map(uni => uni.country), ...universityProfiles.filter(uni => uni.country === "Vietnam").map(uni => uni.country)];
   return [...new Set(countries)];
 };
 

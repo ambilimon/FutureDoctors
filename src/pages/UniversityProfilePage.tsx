@@ -1,3 +1,5 @@
+import UniversityImageCaption from '@/components/UniversityImageCaption';
+import YearlyFeesTable from '@/components/YearlyFeesTable';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -38,11 +40,11 @@ export default function UniversityProfilePage({ profile }: { profile: University
 
   return (
     <div ref={root} className="university-profile min-h-screen bg-background pb-24 md:pb-0">
-      <Helmet><title>{profile.name} · Fees & Admission | Future Doctors</title><meta name="description" content={`${profile.name}, ${profile.country}: explore ${profile.programme}, first-year fees, hostel inclusions and semester costs. Talk to an admissions expert.`} /></Helmet>
+      <Helmet><title>{profile.name} · Fees & Admission | Future Doctors</title><meta name="description" content={`${profile.name}, ${profile.country}: explore ${profile.programme}, first-year fees, hostel inclusions and study costs. Talk to an admissions expert.`} /></Helmet>
       <Navbar />
       <main>
         <section className="profile-hero relative isolate flex items-center overflow-hidden bg-blue-950 text-white">
-          <img src={profile.image} alt={profile.id === '27' ? 'Medical University Pleven campus' : 'Moscow, Russia — destination photograph, not the university campus'} className="absolute inset-0 -z-20 h-full w-full object-cover" />
+          <img src={profile.image} alt={profile.imageCaption} className="absolute inset-0 -z-20 h-full w-full object-cover" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-blue-950/95 via-blue-950/80 to-blue-950/30" />
           <div className="container mx-auto px-4 py-10 sm:py-14 lg:py-16">
             <Link to="/universities" className="profile-enter mb-7 inline-flex items-center gap-2 text-sm text-blue-100 hover:text-white"><ArrowLeft size={15} aria-hidden="true" />Explore universities</Link>
@@ -59,7 +61,7 @@ export default function UniversityProfilePage({ profile }: { profile: University
             </div>
           </div>
         </section>
-        <p className="border-b border-gray-100 bg-white px-4 py-2 text-center text-[11px] text-gray-500">{profile.imageCaption}</p>
+        <UniversityImageCaption caption={profile.imageCaption} credit={profile.imageCredit} className="border-b border-gray-100 bg-white px-4 py-2 text-center text-[11px] text-gray-500" />
 
         <section aria-label="Programme at a glance" className="bg-white">
           <dl className="container mx-auto grid gap-6 px-4 py-8 sm:grid-cols-3 sm:gap-8 sm:py-10">
@@ -80,16 +82,16 @@ export default function UniversityProfilePage({ profile }: { profile: University
           </section>
 
           <section id="fees" className="profile-reveal scroll-mt-24 py-14 md:py-20">
-            <div className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p className="profile-eyebrow">Understand your investment</p><h2 className="heading-md mt-3">Your fees, clearly laid out.</h2></div><p className="max-w-sm text-sm leading-relaxed text-gray-500">Academic fees from the supplied sheet. INR figures are illustrative estimates, not live conversions.</p></div>
-            <div className="grid items-start gap-8 lg:grid-cols-[1.65fr_1fr]">
-              <div>
+            <div className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p className="profile-eyebrow">Understand your investment</p><h2 className="heading-md mt-3">{profile.yearlyFees ? 'Your fees, year by year.' : 'Your fees, clearly laid out.'}</h2></div><p className="max-w-sm text-sm leading-relaxed text-gray-500">Academic fees from the supplied sheet. INR figures are illustrative estimates, not live conversions.</p></div>
+            <div className="grid min-w-0 items-start gap-8 lg:grid-cols-[1.65fr_1fr]">
+              <div className="min-w-0">
                 <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
-                  <table className="w-full text-left text-sm"><caption className="sr-only">{profile.name} academic fee schedule</caption><thead className="bg-blue-50 text-blue-900"><tr><th scope="col" className="p-4 font-medium">Study period</th><th scope="col" className="p-4 text-right font-medium">Fee</th></tr></thead><tbody>
+                  <>{profile.yearlyFees ? <YearlyFeesTable name={profile.name} rows={profile.yearlyFees} /> : <table className="w-full text-left text-sm"><caption className="sr-only">{profile.name} academic fee schedule</caption><thead className="bg-blue-50 text-blue-900"><tr><th scope="col" className="p-4 font-medium">Study period</th><th scope="col" className="p-4 text-right font-medium">Fee</th></tr></thead><tbody>
                     {[profile.firstYear, profile.semester].map(row => <tr key={row.label} className="border-t border-gray-100"><th scope="row" className="p-4 font-normal leading-relaxed text-gray-600">{row.label}</th><td className="p-4 text-right"><span className="block font-semibold text-gray-900">{formatFee(row.amount, row.currency)}</span><span className="mt-1 block text-xs text-gray-500">≈ {formatInr(row.inr)}</span></td></tr>)}
-                  </tbody></table>
-                  <div className="border-t border-blue-100 bg-blue-50 p-5"><p className="text-xs font-semibold uppercase tracking-widest text-blue-700">Full supplied academic schedule</p><p className="mt-2 text-xl font-semibold text-blue-950">{profile.total}</p><p className="mt-1 text-sm text-blue-800">≈ {formatInr(profile.totalInr)} at the sheet’s rates</p><p className="mt-3 text-sm leading-relaxed text-gray-600">{profile.totalNote}</p></div>
+                  </tbody></table>}</>
+                  <div className="border-t border-blue-100 bg-blue-50 p-5"><p className="text-xs font-semibold uppercase tracking-widest text-blue-700">{profile.yearlyFees ? 'Six-year college fees' : 'Full supplied academic schedule'}</p><p className="mt-2 text-xl font-semibold text-blue-950">{profile.total}</p><p className="mt-1 text-sm text-blue-800">≈ {formatInr(profile.totalInr)} at the sheet’s rates</p><p className="mt-3 text-sm leading-relaxed text-gray-600">{profile.totalNote}</p>{profile.yearlyFees && <div className="mt-4 border-t border-blue-200 pt-4"><p className="text-xs font-semibold uppercase tracking-widest text-blue-700">Six-year known subtotal · not all-inclusive</p><p className="mt-2 text-xl font-semibold text-blue-950">{formatFee(profile.yearlyFees.reduce((sum, row) => sum + row.amount + row.knownExtras, 0), 'USD')}</p><p className="mt-1 text-sm text-blue-800">≈ {formatInr(profile.yearlyFees.reduce((sum, row) => sum + row.inr + row.knownExtras * 80, 0))}</p><p className="mt-3 text-sm leading-relaxed text-gray-600">{profile.yearlyBudgetNote}</p></div>}</div>
                 </div>
-                <p className="mt-4 text-xs leading-relaxed text-gray-500">{profile.exchangeNote} Payable amounts depend on prevailing rates. Confirm the university’s current quotation before payment.</p>
+                <p className="mt-4 text-xs leading-relaxed text-gray-500">{profile.yearlyFees ? 'Scroll the yearly table horizontally on smaller screens. Known extras include only quoted costs with confirmed billing periods. ' : ''}{profile.exchangeNote} Payable amounts depend on prevailing rates. Confirm the university’s current quotation before payment.</p>
               </div>
               <aside className="rounded-xl bg-blue-950 p-6 text-white sm:p-8 lg:sticky lg:top-24">
                 <MessageCircle size={27} className="mb-5 text-blue-300" aria-hidden="true" /><h3 className="text-2xl font-semibold">Let’s talk through<br />your options.</h3><p className="mb-6 mt-4 text-sm leading-relaxed text-blue-100">Understand the fees and additional costs before you decide.</p>

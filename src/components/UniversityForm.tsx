@@ -83,6 +83,7 @@ const countryOptions = [
   { value: "kyrgyzstan", label: "Kyrgyzstan" },
   { value: "malaysia", label: "Malaysia" },
   { value: "nepal", label: "Nepal" },
+  { value: "vietnam", label: "Vietnam" },
   { value: "india", label: "India" },
 ];
 

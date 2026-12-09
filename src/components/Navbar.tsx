@@ -22,7 +22,7 @@ const Navbar = () => {
   const countriesByRegion = {
     "Eastern Europe": ["Russia", "Belarus", "Moldova", "Bulgaria"],
     "Caucasus & Central Asia": ["Georgia", "Kazakhstan", "Kyrgyzstan", "Uzbekistan"],
-    "Asia": ["Philippines", "Malaysia", "Nepal"],
+    "Asia": ["Philippines", "Malaysia", "Nepal", "Vietnam"],
     "Balkans": ["Bosnia"]
   };
 

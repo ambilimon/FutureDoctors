@@ -197,6 +197,7 @@ const ApplicationSection = () => {
                   <option value="georgia">Georgia</option>
                   <option value="kazakhstan">Kazakhstan</option>
                   <option value="kyrgyzstan">Kyrgyzstan</option>
+                  <option value="vietnam">Vietnam</option>
                   <option value="other">Other</option>
                 </select>
               </div>

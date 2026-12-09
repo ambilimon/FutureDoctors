@@ -33,6 +33,7 @@ export const availableCountries = [
   "Kyrgyzstan",
   "Malaysia",
   "Nepal",
+  "Vietnam",
   "Ukraine",
   "Germany",
   "United Kingdom"
