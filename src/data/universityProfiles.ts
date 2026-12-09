@@ -19,7 +19,7 @@ export interface UniversityProfile {
   programme: 'Medicine' | 'General Medicine' | 'Veterinary Medicine';
   image: string;
   imageCaption: string;
-  imageCredit?: { author: string; sourceUrl: string; licenseUrl: string };
+  imageCredit?: { author: string; sourceUrl: string; licenseUrl?: string; changes?: string };
   yearlyFees?: YearlyFeeRow[];
   yearlyBudgetNote?: string;
   introduction: string;
@@ -39,8 +39,6 @@ export interface UniversityProfile {
   sourceName: string;
 }
 
-const russianImage = '/UNIVERSITY IMAGES/RUSSIA/Russia.jpg';
-const russianCaption = 'Destination photograph: Moscow, Russia. Not a campus photograph.';
 const otc: FeeRow = { label: 'Mandatory first-year OTC charge', amount: 300, currency: 'USD', inr: 0 };
 const rubExchange = 'Sheet estimates: RUB 1 = ₹1 in year 1; RUB 1 = ₹0.90 in subsequent years.';
 
@@ -56,6 +54,9 @@ interface VietnamUniversityInput {
   id: string;
   name: string;
   city: string;
+  image?: string;
+  imageCaption?: string;
+  imageCredit?: UniversityProfile['imageCredit'];
   first: number;
   later: number;
   total: number;
@@ -74,7 +75,9 @@ interface VietnamUniversityInput {
 function createVietnamProfile(input: VietnamUniversityInput): UniversityProfile {
   return {
     id: input.id, name: input.name, city: input.city, country: 'Vietnam', programme: 'Medicine',
-    image: vietnamImage, imageCaption: vietnamImageCaption, imageCredit: vietnamImageCredit,
+    image: input.image ?? vietnamImage,
+    imageCaption: input.imageCaption ?? vietnamImageCaption,
+    imageCredit: input.imageCredit ?? vietnamImageCredit,
     introduction: input.introduction, teaching: input.teaching,
     schedule: '6-year fee schedule · confirm programme details',
     inclusion: input.firstYearHostel ? 'College fees + first-year hostel' : 'College fees only',
@@ -104,6 +107,14 @@ function createVietnamProfile(input: VietnamUniversityInput): UniversityProfile 
 const vietnamInputs: VietnamUniversityInput[] = [
   {
     id: '52', name: 'Nam Can Tho University', city: 'Can Tho', first: 7650, later: 5450, total: 34900, otc: 300,
+    image: '/UNIVERSITY IMAGES/VIETNAM/nam-can-tho-university.jpg',
+    imageCaption: 'Nam Can Tho University main gate, Can Tho',
+    imageCredit: {
+      author: 'RobertTran.04',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:C%E1%BB%95ng_Ch%C3%ADnh.gif',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      changes: 'converted from the original GIF to JPEG, then color-graded for catalog display',
+    },
     introduction: 'Explore medicine in Can Tho with college fees shown year by year, so you can see the higher first-year amount and plan for the years ahead.',
     teaching: 'The university lists an international medicine pathway in English. Confirm the applicable intake and clinical language requirements.',
     officialUrl: 'https://nctu.edu.vn/eng/international-programs/international-medicine', sourceName: 'NAM CAN THO UNIVERSITY.pdf',
@@ -114,6 +125,12 @@ const vietnamInputs: VietnamUniversityInput[] = [
   },
   {
     id: '53', name: 'University of Health Sciences, VNU-HCM', city: 'Ho Chi Minh City', first: 7000, later: 5600, total: 35000, otc: 250, firstYearHostel: true,
+    image: '/UNIVERSITY IMAGES/VIETNAM/university-of-health-sciences.jpg',
+    imageCaption: 'University of Health Sciences, VNU-HCM · official campus architectural rendering',
+    imageCredit: {
+      author: 'University of Health Sciences, VNU-HCM',
+      sourceUrl: 'https://www.uhsvnu.edu.vn/en',
+    },
     introduction: 'Consider medicine at the University of Health Sciences, VNU-HCM, with a first-year college-and-hostel package and subsequent college fees separated clearly.',
     teaching: 'Confirm the teaching language, international programme availability and clinical language requirements for your intended intake directly with the university.',
     officialUrl: 'https://www.uhsvnu.edu.vn/en', sourceName: 'UNIVERSITY OF HEALTH SCIENCES.pdf',
@@ -124,6 +141,12 @@ const vietnamInputs: VietnamUniversityInput[] = [
   },
   {
     id: '54', name: 'Buon Ma Thuot Medical University', city: 'Buon Ma Thuot', first: 4500, later: 4500, total: 27000, otc: 300,
+    image: '/UNIVERSITY IMAGES/VIETNAM/buon-ma-thuot-medical-university.jpg',
+    imageCaption: 'Buon Ma Thuot Medical University · campus courtyard',
+    imageCredit: {
+      author: 'Tuyensinh247 · BMU university listing',
+      sourceUrl: 'https://diemthi.tuyensinh247.com/images/simages/BMU.jpg',
+    },
     introduction: 'Explore a medical pathway in Buon Ma Thuot with consistent yearly college fees and a separately itemised accommodation-and-meals package.',
     teaching: 'The university advertises a six-year Doctor of Medicine programme in English. Confirm the requirements for your intended intake.',
     officialUrl: 'https://internationalstudents.bmu.edu.vn/', sourceName: 'BUON MA THOUT MEDICAL UNIVERSITY.pdf',
@@ -133,6 +156,14 @@ const vietnamInputs: VietnamUniversityInput[] = [
   },
   {
     id: '55', name: 'Duy Tan University', city: 'Da Nang', first: 5700, later: 5700, total: 34200, otc: 300,
+    image: '/UNIVERSITY IMAGES/VIETNAM/duy-tan-university.jpg',
+    imageCaption: 'Duy Tan University campus, 120 Hoàng Minh Thảo, Da Nang',
+    imageCredit: {
+      author: 'Truyenthong.wkp',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Duy_Tan_University.jpg',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      changes: 'resized from the 3889×2184 original to 1600 px wide, recompressed, and color-graded for catalog display',
+    },
     introduction: 'Plan your medical studies in Da Nang with a six-year college-fee schedule and a separately quoted annual accommodation-and-meals package.',
     teaching: 'The university has a Faculty of Medicine. Confirm the teaching language, programme duration and clinical requirements for your intended international intake.',
     officialUrl: 'https://duytan.edu.vn/the-faculty-of-medicine/the-faculty-of-medicine-664', sourceName: 'DUY TAN UNIVERSITY VIETNAM.pdf',
@@ -142,6 +173,14 @@ const vietnamInputs: VietnamUniversityInput[] = [
   },
   {
     id: '56', name: 'Hong Bang International University', city: 'Ho Chi Minh City', first: 7000, later: 5600, total: 35000, otc: 250, firstYearHostel: true,
+    image: '/UNIVERSITY IMAGES/VIETNAM/hong-bang-international-university.jpg',
+    imageCaption: 'Hong Bang International University building, Ho Chi Minh City',
+    imageCredit: {
+      author: 'Congnamphuong',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:HIU_University.jpg',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      changes: 'resized from the 3008×4512 original so the long edge is 1600 px, recompressed, and color-graded for catalog display',
+    },
     introduction: 'Explore Hong Bang’s international medicine pathway with a clear view of first-year college-and-hostel fees and the separate costs in later years.',
     teaching: 'The university lists a six-year International Medical Doctor programme taught in English. Confirm the applicable intake and clinical language requirements.',
     officialUrl: 'https://hiu.vn/en/medical-doctor-program/', sourceName: 'HONGBANG INTERNATIONAL UNIVERSITY.pdf',
@@ -175,7 +214,14 @@ export const universityProfiles: UniversityProfile[] = [
   },
   {
     id: '48', name: 'North-Western State Medical University named after I.I. Mechnikov', country: 'Russia', city: 'Saint Petersburg', programme: 'General Medicine',
-    image: russianImage, imageCaption: russianCaption,
+    image: '/UNIVERSITY IMAGES/RUSSIA/north-western-state-medical-university.jpg',
+    imageCaption: "North-Western State Medical University · campus building, Saint Petersburg",
+    imageCredit: {
+      author: "Blezbrait",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%B2%D0%B8%D0%BB%D1%8C%D0%BE%D0%BD_1-3_%D0%A1%D0%97%D0%93%D0%9C%D0%A3.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+      changes: 'resized to a maximum edge of 1600 px and recompressed',
+    },
     introduction: 'Consider General Medicine in Saint Petersburg. The supplied fee schedule combines tuition and hostel costs, making the academic budget easier to compare.',
     teaching: 'An English-medium General Medicine programme is listed by the university. Confirm the applicable intake and clinical language requirements.',
     schedule: 'Fee schedule through semester 12', inclusion: 'Tuition + hostel',
@@ -187,7 +233,14 @@ export const universityProfiles: UniversityProfile[] = [
   },
   {
     id: '49', name: 'Stavropol State Medical University', country: 'Russia', city: 'Stavropol', programme: 'General Medicine',
-    image: russianImage, imageCaption: russianCaption,
+    image: '/UNIVERSITY IMAGES/RUSSIA/stavropol-state-medical-university.jpg',
+    imageCaption: "Stavropol State Medical University · main building, 310 Mira Street",
+    imageCredit: {
+      author: "User:A.Tanchugin",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:%D0%A1%D1%82%D0%B0%D0%B2%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D0%B3%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B5%D0%B4%D0%B8%D1%86%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+      changes: 'resized to a maximum edge of 1600 px and recompressed',
+    },
     introduction: 'Plan your medical studies in Stavropol with government hostel costs included in the supplied schedule. First-year and later-semester fees use different currencies.',
     teaching: 'Confirm the teaching language and clinical language requirements for your chosen intake with the university.',
     schedule: 'Fee schedule through semester 12', inclusion: 'Tuition + government hostel',
@@ -200,7 +253,14 @@ export const universityProfiles: UniversityProfile[] = [
   },
   {
     id: '50', name: 'Chechen State University', country: 'Russia', city: 'Grozny', programme: 'General Medicine',
-    image: russianImage, imageCaption: russianCaption,
+    image: '/UNIVERSITY IMAGES/RUSSIA/chechen-state-university.jpg',
+    imageCaption: "Chechen State University · campus, Grozny",
+    imageCredit: {
+      author: "User:Станислав Гайдук",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Chesu.jpg",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      changes: 'resized to a maximum edge of 1600 px and recompressed',
+    },
     introduction: 'Explore the Medical Institute at Chechen State University, with tuition and private furnished hostel fees shown together in the supplied schedule.',
     teaching: 'Confirm the teaching language and clinical language requirements for your chosen intake with the university.',
     schedule: 'Fee schedule through semester 12', inclusion: 'Tuition + private furnished hostel',
@@ -212,7 +272,14 @@ export const universityProfiles: UniversityProfile[] = [
   },
   {
     id: '51', name: 'Saint Petersburg State University of Veterinary Medicine', country: 'Russia', city: 'Saint Petersburg', programme: 'Veterinary Medicine',
-    image: russianImage, imageCaption: russianCaption,
+    image: '/UNIVERSITY IMAGES/RUSSIA/saint-petersburg-veterinary-medicine.jpg',
+    imageCaption: "Saint Petersburg State University of Veterinary Medicine · historic campus, Chernigovskaya Street",
+    imageCredit: {
+      author: "Екатерина Борисова",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:%D0%A7%D0%B5%D1%80%D0%BD%D0%B8%D0%B3%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_5_(%D0%9B%D0%B8%D0%B3%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_293).jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+      changes: 'resized to a maximum edge of 1600 px and recompressed',
+    },
     introduction: 'A dedicated veterinary pathway in Russia for students interested in animal health. Explore the supplied tuition and hostel schedule before planning your application.',
     teaching: 'The university advertises Veterinary Medicine in Russian and English. Confirm availability for your chosen intake.',
     schedule: 'Fee schedule through semester 10', inclusion: 'Tuition + hostel',

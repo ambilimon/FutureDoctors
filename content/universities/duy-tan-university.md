@@ -37,7 +37,7 @@ Page 1 quotes INR 50,000 admission + INR 2,00,000 support + INR 60,000 Doctor Dr
 
 - Official reference to verify institution/programme identity: https://duytan.edu.vn/
 - Fee applicability to the intended intake remains [unverified]. Do not advertise recognition, ratings, seats, entrance exemptions or licensing guarantees.
-- Teaching language, degree duration, eligibility and campus images remain [unverified] until supported by official sources.
+- Teaching language, degree duration and eligibility remain [unverified] until supported by official sources.
 
 ## Source transcription
 
@@ -114,4 +114,4 @@ AC accommodation with breakfast, lunch, and dinner, along with access to a libra
 - Checked 09-12-2026 via web search/open: https://duytan.edu.vn/the-faculty-of-medicine/the-faculty-of-medicine-664
 - Official Faculty of Medicine page confirms the institution and medicine faculty in Da Nang. Do not infer that the entire international programme is English-taught from this page.
 - The supplied fee sheet remains the financial source; no claim that its quotation is the university’s current official price.
-- Image: Ha Long Bay, Vietnam, Thomas Hirsch / Ravn, Wikimedia Commons; CC BY-SA 3.0. Source: https://commons.wikimedia.org/wiki/File:Halong_Bay_in_Vietnam.jpg ; license: https://creativecommons.org/licenses/by-sa/3.0/ . Original JPEG is copied without pixel edits; responsive cropping is disclosed in the visible credit. Destination imagery, not campus.
+- Image: Duy Tan University campus at 120 Hoàng Minh Thảo, Truyenthong.wkp, Wikimedia Commons; CC BY-SA 4.0. Source: https://commons.wikimedia.org/wiki/File:Duy_Tan_University.jpg ; license: https://creativecommons.org/licenses/by-sa/4.0/ . Resized from 3889×2184 to 1600 px wide, recompressed, and color-graded for catalog display (lifted shadows, slightly higher contrast and saturation, deeper existing blue sky, light sharpen). The buildings were not redrawn. Responsive cropping is disclosed in the visible credit. The derivative stays CC BY-SA 4.0.

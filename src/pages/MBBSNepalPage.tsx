@@ -91,7 +91,7 @@ const MBBSNepalPage = () => {
       {/* Hero Section */}
       <section className="relative h-[60vh] min-h-[500px]">
         <img 
-          src="/UNIVERSITY IMAGES/NEPAL/Nepal.jpg" 
+          src="/UNIVERSITY IMAGES/NEPAL/Nepal.jpg"
           alt="Mountains of Nepal"
           className="w-full h-full object-cover" 
         />
@@ -450,15 +450,15 @@ const MBBSNepalPage = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 <div>
                   <img 
-                    src="https://images.unsplash.com/photo-1527709593724-d2bfd6ee2356?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" 
-                    alt="Kathmandu, Nepal" 
+                    src="/UNIVERSITY IMAGES/NEPAL/Nepal.jpg"
+                    alt="Nepal · study destination"
                     className="rounded-lg w-full h-60 object-cover"
                   />
                 </div>
                 <div>
                   <img 
-                    src="https://images.unsplash.com/photo-1512398913032-4a2b9eb6809d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" 
-                    alt="Student life in Nepal" 
+                    src="/UNIVERSITY IMAGES/NEPAL/KATHMANDU.jpg"
+                    alt="Kathmandu Medical College campus, Nepal"
                     className="rounded-lg w-full h-60 object-cover"
                   />
                 </div>

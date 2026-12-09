@@ -114,4 +114,4 @@ AC accommodation with breakfast, lunch, and dinner, along with access to a libra
 - Checked 09-12-2026 via web search/open: https://internationalstudents.bmu.edu.vn/
 - Official international admissions page confirms Buon Ma Thuot Medical University, a six-year Doctor of Medicine programme in English. Source filename THOUT is a typo; use Thuot publicly.
 - The supplied fee sheet remains the financial source; no claim that its quotation is the university’s current official price.
-- Image: Ha Long Bay, Vietnam, Thomas Hirsch / Ravn, Wikimedia Commons; CC BY-SA 3.0. Source: https://commons.wikimedia.org/wiki/File:Halong_Bay_in_Vietnam.jpg ; license: https://creativecommons.org/licenses/by-sa/3.0/ . Original JPEG is copied without pixel edits; responsive cropping is disclosed in the visible credit. Destination imagery, not campus.
+- Image: Campus courtyard photograph from the Tuyensinh247 BMU listing; campus identity cross-checked against the university site. Original URLs and rights notes are recorded in `public/UNIVERSITY IMAGES/VIETNAM/ATTRIBUTION.md`. Reuse permission: [unverified].

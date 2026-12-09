@@ -37,7 +37,7 @@ Page 1 quotes INR 50,000 admission + INR 2,00,000 support + INR 25,000 Doctor Dr
 
 - Official reference to verify institution/programme identity: https://hiu.vn/en/
 - Fee applicability to the intended intake remains [unverified]. Do not advertise recognition, ratings, seats, entrance exemptions or licensing guarantees.
-- Teaching language, degree duration, eligibility and campus images remain [unverified] until supported by official sources.
+- Teaching language, degree duration and eligibility remain [unverified] until supported by official sources.
 
 ## Source transcription
 
@@ -113,4 +113,4 @@ University fee details
 - Checked 09-12-2026 via web search/open: https://hiu.vn/en/medical-doctor-program/
 - Official Medical Doctor programme page confirms six-year international medicine taught in English. Use official Hong Bang spacing rather than source filename HONGBANG.
 - The supplied fee sheet remains the financial source; no claim that its quotation is the university’s current official price.
-- Image: Ha Long Bay, Vietnam, Thomas Hirsch / Ravn, Wikimedia Commons; CC BY-SA 3.0. Source: https://commons.wikimedia.org/wiki/File:Halong_Bay_in_Vietnam.jpg ; license: https://creativecommons.org/licenses/by-sa/3.0/ . Original JPEG is copied without pixel edits; responsive cropping is disclosed in the visible credit. Destination imagery, not campus.
+- Image: Hong Bang International University building, Congnamphuong, Wikimedia Commons; CC BY-SA 4.0. Source: https://commons.wikimedia.org/wiki/File:HIU_University.jpg ; license: https://creativecommons.org/licenses/by-sa/4.0/ . Resized from 3008×4512 so the long edge is 1600 px, recompressed, and color-graded for catalog display (lifted shadows, slightly higher contrast and saturation, light sharpen). The building, crowd, and lettering were not redrawn. Responsive cropping is disclosed in the visible credit. The derivative stays CC BY-SA 4.0.

@@ -80,7 +80,7 @@ const MBBSKazakhstanPage = () => {
         city: "Shymkent",
         tuitionFee: 4000,
         currency: "USD",
-        image: "/UNIVERSITY IMAGES/KAZAKHSTAN/SKMA.jpg",
+        image: "/UNIVERSITY IMAGES/KAZAKHSTAN/SOUTHKAZAKH.jpg",
         facilities: ["Laboratory", "Hospital", "Library", "Hostel"],
         rating: 4.2,
         description: "Known for its quality medical education and modern teaching facilities."

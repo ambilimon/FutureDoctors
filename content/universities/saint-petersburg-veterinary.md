@@ -117,4 +117,4 @@ University fee details
 - Checked 09-12-2026 using web search/open against the official university source: https://spbguvmums.ru/eng
 - Official international admissions site confirms Veterinary Medicine with English and Russian options. Official programme duration remains [unverified]; supplied schedule ends at semester 10.
 - Financial figures remain attributed to the supplied fee sheet, not certified as a current university quotation.
-- Images: reuse project Pleven image; other profiles reuse the project Russia destination image, explicitly captioned Moscow, not campus imagery. New campus image reuse rights were not established.
+- Image: university-specific historic campus photograph sourced from Wikimedia Commons. Author, licence, original URL and resize details are recorded in `public/UNIVERSITY IMAGES/RUSSIA/ATTRIBUTION.md`.

@@ -100,7 +100,8 @@ for (const profile of vietnamProfiles) {
   assert.equal(profile.yearlyFees.reduce((sum, row) => sum + row.inr, 0), profile.totalInr);
   assert.equal(profile.yearlyFees.reduce((sum, row) => sum + row.amount + row.knownExtras, 0), annual.known);
   assert.ok(profile.yearlyBudgetNote);
-  assert.ok(profile.imageCredit.sourceUrl.startsWith('https://commons.wikimedia.org/'));
+  assert.equal(new URL(profile.imageCredit.sourceUrl).protocol, 'https:');
+  assert.notEqual(profile.image, '/UNIVERSITY IMAGES/VIETNAM/ha-long-bay.jpg');
 }
 assert.ok(vietnamProfiles.find(profile => profile.id === '52').yearlyBudgetNote.includes('unspecified'));
 assert.ok(vietnamProfiles.find(profile => profile.id === '53').yearlyBudgetNote.includes('unspecified'));

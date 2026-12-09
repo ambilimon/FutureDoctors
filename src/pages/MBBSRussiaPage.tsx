@@ -120,7 +120,7 @@ const MBBSRussiaPage = () => {
         city: "Tver",
         tuitionFee: 4700,
         currency: "USD",
-        image: "/UNIVERSITY IMAGES/RUSSIA/TVER.jpg",
+        image: "/UNIVERSITY IMAGES/RUSSIA/TVERSM.jpg",
         facilities: ["Anatomy Museum", "Simulation Center", "University Clinics", "Student Dormitories"],
         rating: 4.3,
         description: "One of the oldest medical universities in Russia with strong academic traditions."
